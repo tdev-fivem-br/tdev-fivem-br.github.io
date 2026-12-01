@@ -96,6 +96,7 @@ footer{text-align:center;padding:40px;color:var(--mut);font-size:13px;border-top
 .rv.on{opacity:1;transform:none}
 @media(max-width:800px){nav ul{display:none}.p.grande{grid-template-columns:1fr}.p.grande .info{padding:24px}}
 </style>
+<script src="i18n.js"></script>
 </head>
 <body>
 
@@ -224,7 +225,7 @@ footer{text-align:center;padding:40px;color:var(--mut);font-size:13px;border-top
 
 <div id="lb" onclick="this.classList.remove('on')"><img alt=""></div>
 <script>
-(function(){var a=document.getElementById("digita"),b=document.getElementById("digita2"),t1="T DEV",t2="Desenvolvimento FiveM",T=t1+t2,i=0,ap=false;function passo(){a.textContent=T.slice(0,Math.min(i,t1.length));b.textContent=i>t1.length?T.slice(t1.length,i):"";if(!ap){if(i<T.length){i++;setTimeout(passo,i<=t1.length?170:70)}else{ap=true;setTimeout(passo,3000)}}else{if(i>0){i--;setTimeout(passo,35)}else{ap=false;setTimeout(passo,500)}}}passo()})();
+(function(){var a=document.getElementById("digita"),b=document.getElementById("digita2"),t1="T DEV",t2=window.__tdevDigita2?__tdevDigita2():"Desenvolvimento FiveM",T=t1+t2,i=0,ap=false;function passo(){a.textContent=T.slice(0,Math.min(i,t1.length));b.textContent=i>t1.length?T.slice(t1.length,i):"";if(!ap){if(i<T.length){i++;setTimeout(passo,i<=t1.length?170:70)}else{ap=true;setTimeout(passo,3000)}}else{if(i>0){i--;setTimeout(passo,35)}else{ap=false;t2=window.__tdevDigita2?__tdevDigita2():t2;T=t1+t2;setTimeout(passo,500)}}}passo()})();
 document.addEventListener("contextmenu",function(e){if(e.target.tagName==="IMG")e.preventDefault()});document.addEventListener("dragstart",function(e){if(e.target.tagName==="IMG")e.preventDefault()});
 document.querySelectorAll(".p .img img").forEach(function(i){i.parentElement.onclick=function(){var l=document.getElementById("lb");l.querySelector("img").src=i.src;l.classList.add("on")}});
 document.addEventListener("keydown",function(e){if(e.key==="Escape")document.getElementById("lb").classList.remove("on")});
