@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>T DEV — Desenvolvedor FiveM</title>
+<meta name="description" content="T DEV (Drako DEV) — scripts, interfaces, bases e addons para servidores FiveM.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;500;700;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#06090b;--bg2:#0b1215;--card:#0e171a;--line:rgba(62,224,224,.14);--c1:#3ee0d0;--c2:#2a7bff;--txt:#e8f1f2;--mut:#8ea3a7}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--txt);font-family:Inter,sans-serif;line-height:1.6;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+/* fundo */
+body::before{content:"";position:fixed;inset:0;z-index:-2;background:radial-gradient(900px 500px at 85% -10%,rgba(42,123,255,.18),transparent 60%),radial-gradient(800px 500px at -10% 30%,rgba(62,224,208,.12),transparent 60%)}
+body::after{content:"";position:fixed;inset:0;z-index:-1;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:64px 64px;mask:radial-gradient(ellipse at 50% 0%,#000 20%,transparent 70%);opacity:.5}
+/* nav */
+nav{position:sticky;top:0;z-index:50;backdrop-filter:blur(14px);background:rgba(6,9,11,.7);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:68px}
+.logo{font-family:Outfit;font-weight:900;font-size:24px;letter-spacing:1px}
+.logo span{background:linear-gradient(90deg,var(--c1),var(--c2));-webkit-background-clip:text;color:transparent}
+nav ul{display:flex;gap:28px;list-style:none;font-size:14px;color:var(--mut)}
+nav ul a:hover{color:var(--c1)}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 22px;border-radius:10px;font-weight:600;font-size:14px;transition:.25s}
+.btn-p{background:linear-gradient(90deg,var(--c1),var(--c2));color:#031014;box-shadow:0 0 24px rgba(62,224,208,.35)}
+.btn-p:hover{transform:translateY(-2px);box-shadow:0 0 36px rgba(62,224,208,.55)}
+.btn-g{border:1px solid var(--line);color:var(--txt)}
+.btn-g:hover{border-color:var(--c1);color:var(--c1)}
+/* hero */
+.hero{padding:110px 0 90px;text-align:center}
+.tag{display:inline-block;padding:6px 14px;border:1px solid var(--line);border-radius:99px;font-size:12px;color:var(--c1);letter-spacing:2px;text-transform:uppercase;margin-bottom:26px}
+.hero h1{font-family:Outfit;font-weight:900;font-size:clamp(48px,9vw,110px);line-height:.95;letter-spacing:-2px}
+.hero h1 b{background:linear-gradient(90deg,var(--c1),var(--c2));-webkit-background-clip:text;color:transparent;text-shadow:0 0 60px rgba(62,224,208,.25)}
+.hero p{max-width:640px;margin:26px auto 36px;color:var(--mut);font-size:18px}
+.hero .acoes{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+.stats{display:flex;justify-content:center;gap:56px;margin-top:70px;flex-wrap:wrap}
+.stats div{font-family:Outfit}.stats strong{display:block;font-size:40px;font-weight:900;color:var(--c1)}.stats span{color:var(--mut);font-size:13px;letter-spacing:1px;text-transform:uppercase}
+/* secoes */
+section{padding:90px 0}
+.titulo{margin-bottom:46px}
+.titulo small{color:var(--c1);letter-spacing:3px;font-size:12px;text-transform:uppercase}
+.titulo h2{font-family:Outfit;font-size:clamp(32px,5vw,48px);font-weight:900;letter-spacing:-1px}
+.titulo p{color:var(--mut);max-width:620px}
+/* servicos */
+.serv{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px}
+.serv div{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:28px;transition:.3s}
+.serv div:hover{border-color:var(--c1);transform:translateY(-4px);box-shadow:0 10px 40px rgba(62,224,208,.12)}
+.serv i{font-style:normal;font-size:30px}
+.serv h3{font-family:Outfit;font-size:20px;margin:12px 0 6px}
+.serv p{color:var(--mut);font-size:14px}
+/* projetos */
+.proj{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:24px}
+.p{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;transition:.35s}
+.p:hover{border-color:var(--c1);transform:translateY(-6px);box-shadow:0 20px 50px rgba(0,0,0,.5),0 0 30px rgba(62,224,208,.15)}
+.p .img{aspect-ratio:16/10;overflow:hidden;background:#000}
+.p img{width:100%;height:100%;object-fit:cover;transition:.6s}
+.p:hover img{transform:scale(1.06)}
+.p .info{padding:22px}
+.p h3{font-family:Outfit;font-size:21px;margin-bottom:6px}
+.p p{color:var(--mut);font-size:14px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.chips span{font-size:11px;padding:4px 10px;border-radius:99px;background:rgba(62,224,208,.08);color:var(--c1);border:1px solid var(--line)}
+.p.grande{grid-column:1/-1;display:grid;grid-template-columns:1.4fr 1fr}
+.p.grande .img{aspect-ratio:auto;min-height:340px}
+.p.grande .info{padding:40px;display:flex;flex-direction:column;justify-content:center}
+.p.grande h3{font-size:30px}
+/* lista */
+.lista{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.lista div{display:flex;gap:12px;align-items:flex-start;padding:16px 18px;background:var(--bg2);border:1px solid var(--line);border-radius:12px;font-size:14px}
+.lista b{color:var(--c1)}
+.stack{display:flex;flex-wrap:wrap;gap:10px}
+.stack span{padding:10px 18px;border:1px solid var(--line);border-radius:10px;background:var(--bg2);font-weight:500}
+/* contato */
+.contato{text-align:center;background:linear-gradient(135deg,rgba(62,224,208,.1),rgba(42,123,255,.1));border:1px solid var(--line);border-radius:24px;padding:70px 30px}
+.contato h2{font-family:Outfit;font-size:clamp(30px,5vw,50px);font-weight:900}
+.contato p{color:var(--mut);margin:12px 0 30px}
+footer{text-align:center;padding:40px;color:var(--mut);font-size:13px;border-top:1px solid var(--line)}
+/* animacao de entrada */
+.rv{opacity:0;transform:translateY(30px);transition:.8s cubic-bezier(.2,.8,.2,1)}
+.rv.on{opacity:1;transform:none}
+@media(max-width:800px){nav ul{display:none}.p.grande{grid-template-columns:1fr}.p.grande .info{padding:24px}}
+</style>
+</head>
+<body>
+
+<nav><div class="wrap">
+  <a href="#" class="logo">T <span>DEV</span></a>
+  <ul><li><a href="#servicos">Serviços</a></li><li><a href="#projetos">Projetos</a></li><li><a href="#sistemas">Sistemas</a></li><li><a href="#contato">Contato</a></li></ul>
+  <a href="https://discord.gg/dQPmTVx4wD" target="_blank" class="btn btn-p">Discord</a>
+</div></nav>
+
+<header class="hero wrap">
+  <div class="tag">Desenvolvedor FiveM • Drako DEV</div>
+  <h1>Seu servidor<br><b>no próximo nível.</b></h1>
+  <p>Scripts, interfaces, bases completas e addons para FiveM. Sistemas feitos sob medida para vRP / Creative, com visual moderno e otimização de verdade.</p>
+  <div class="acoes">
+    <a href="#projetos" class="btn btn-p">Ver projetos</a>
+    <a href="https://discord.gg/dQPmTVx4wD" target="_blank" class="btn btn-g">Fazer orçamento</a>
+  </div>
+  <div class="stats">
+    <div><strong>50+</strong><span>Scripts e sistemas</span></div>
+    <div><strong>3</strong><span>Bases trabalhadas</span></div>
+    <div><strong>100%</strong><span>Sob medida</span></div>
+  </div>
+</header>
+
+<section id="servicos"><div class="wrap">
+  <div class="titulo rv"><small>O que eu faço</small><h2>Serviços</h2><p>Do script simples à base inteira — tudo adaptado ao seu servidor.</p></div>
+  <div class="serv">
+    <div class="rv"><i>⚙️</i><h3>Scripts sob medida</h3><p>Sistemas novos ou adaptação de scripts para a sua base vRP / Creative.</p></div>
+    <div class="rv"><i>🖥️</i><h3>Interfaces (NUI)</h3><p>HUDs, painéis, inventários, lojas e telas com visual moderno e animado.</p></div>
+    <div class="rv"><i>🏙️</i><h3>Bases completas</h3><p>Montagem, correção e otimização de bases inteiras, prontas para abrir.</p></div>
+    <div class="rv"><i>🚗</i><h3>Addons</h3><p>Carros, armas, roupas e props — texturas, metas e correções no Blender.</p></div>
+  </div>
+</div></section>
+
+<section id="projetos"><div class="wrap">
+  <div class="titulo rv"><small>Portfólio</small><h2>Projetos em destaque</h2><p>Alguns trabalhos feitos para servidores reais.</p></div>
+  <div class="proj">
+    <article class="p grande rv">
+      <div class="img"><img src="img/moldura-fogo.jpg" alt="Card de perfil com moldura de fogo"></div>
+      <div class="info"><h3>Card de Perfil + Molduras Animadas</h3><p>Perfil do jogador estilo Discord na roda de interação: foto, horas jogadas, redes sociais e descrição. Molduras animadas (fogo, neon, Natal, ceifador), efeitos combináveis e cor do perfil liberada por VIP.</p><div class="chips"><span>NUI</span><span>React</span><span>Lua</span><span>VIP</span><span>Animações CSS</span></div></div>
+    </article>
+    <article class="p rv">
+      <div class="img"><img src="img/personalizar-perfil.jpg" alt="Tela de personalizar perfil"></div>
+      <div class="info"><h3>Personalizar Perfil</h3><p>Tela para o jogador escolher efeito, moldura em imagem e cor — com prévia animada.</p><div class="chips"><span>/moldura</span><span>UI</span></div></div>
+    </article>
+    <article class="p rv">
+      <div class="img"><img src="img/moldura-natal.jpg" alt="Moldura de Natal"></div>
+      <div class="info"><h3>Molduras Temáticas</h3><p>Sistema de molduras PNG em 9 fatias: o card cresce e a arte não deforma. Neve caindo, pisca-pisca e mais.</p><div class="chips"><span>Eventos</span><span>Natal</span></div></div>
+    </article>
+    <article class="p rv">
+      <div class="img"><img src="img/painel-org.jpg" alt="Painel de organização"></div>
+      <div class="info"><h3>Painel de Organização</h3><p>Painel de facção/polícia com ranking, metas, banco, membros e recrutamento. Brilho na cor de cada organização.</p><div class="chips"><span>Painel</span><span>Facções</span></div></div>
+    </article>
+    <article class="p rv">
+      <div class="img"><img src="img/card-perfil.jpg" alt="Card de perfil do jogador"></div>
+      <div class="info"><h3>Interação entre Jogadores</h3><p>Roda de interação com revistar, curtir, avaliar e o perfil do outro jogador abrindo ao lado.</p><div class="chips"><span>Radial</span><span>Social</span></div></div>
+    </article>
+  </div>
+</div></section>
+
+<section id="sistemas"><div class="wrap">
+  <div class="titulo rv"><small>Já desenvolvidos</small><h2>Sistemas</h2></div>
+  <div class="lista">
+    <div class="rv"><b>▸</b>HUD completa (vida, colete, fome, sede, velocímetro, rádio)</div>
+    <div class="rv"><b>▸</b>Tela de morte personalizada + timer configurável por VIP</div>
+    <div class="rv"><b>▸</b>Sistema de VIP com painel de criação</div>
+    <div class="rv"><b>▸</b>Painel /criador (lojas, baús, pontos, ofertas do hub)</div>
+    <div class="rv"><b>▸</b>Garagens com painel de edição in-game</div>
+    <div class="rv"><b>▸</b>Inventário com preview do personagem</div>
+    <div class="rv"><b>▸</b>Loja de roupas com cancelamento seguro</div>
+    <div class="rv"><b>▸</b>Sistema de registro / documentos</div>
+    <div class="rv"><b>▸</b>Armas com validade e skins raras</div>
+    <div class="rv"><b>▸</b>Menu PVP e modos de jogo</div>
+    <div class="rv"><b>▸</b>Anticheat próprio</div>
+    <div class="rv"><b>▸</b>Drones, barricadas, cofres e muito mais</div>
+  </div>
+  <div class="titulo rv" style="margin-top:70px"><small>Ferramentas</small><h2>Stack</h2></div>
+  <div class="stack rv"><span>Lua</span><span>JavaScript</span><span>React</span><span>HTML / CSS</span><span>vRP / Creative</span><span>MySQL</span><span>Blender + Sollumz</span><span>Photoshop</span><span>CodeWalker / OpenIV</span></div>
+</div></section>
+
+<section id="contato"><div class="wrap">
+  <div class="contato rv">
+    <h2>Bora tirar sua ideia do papel?</h2>
+    <p>Chama no Discord e faz seu orçamento sem compromisso.</p>
+    <a href="https://discord.gg/dQPmTVx4wD" target="_blank" class="btn btn-p">Entrar no Discord</a>
+  </div>
+</div></section>
+
+<footer>© <span id="ano"></span> T DEV • Drako DEV — Desenvolvimento FiveM</footer>
+
+<script>
+document.getElementById('ano').textContent=new Date().getFullYear();
+const io=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting){x.target.classList.add('on');io.unobserve(x.target)}}),{threshold:.12});
+document.querySelectorAll('.rv').forEach((el,i)=>{el.style.transitionDelay=(i%4)*80+'ms';io.observe(el)});
+</script>
+</body>
+</html>
