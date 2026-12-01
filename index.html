@@ -59,7 +59,7 @@ section{padding:90px 0}
 .proj{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:24px}
 .p{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;transition:.35s}
 .p:hover{border-color:var(--c1);transform:translateY(-6px);box-shadow:0 20px 50px rgba(0,0,0,.5),0 0 30px rgba(255,255,255,0.075)}
-.p .img{aspect-ratio:16/10;overflow:hidden;background:#000}
+.p .img{-webkit-user-drag:none;user-select:none;aspect-ratio:16/10;overflow:hidden;background:#000}
 .p img{width:100%;height:100%;object-fit:cover;transition:.6s}
 .p:hover img{transform:scale(1.06)}
 .p .info{padding:22px}
@@ -222,6 +222,7 @@ footer{text-align:center;padding:40px;color:var(--mut);font-size:13px;border-top
 
 <div id="lb" onclick="this.classList.remove('on')"><img alt=""></div>
 <script>
+document.addEventListener("contextmenu",function(e){if(e.target.tagName==="IMG")e.preventDefault()});document.addEventListener("dragstart",function(e){if(e.target.tagName==="IMG")e.preventDefault()});
 document.querySelectorAll(".p .img img").forEach(function(i){i.parentElement.onclick=function(){var l=document.getElementById("lb");l.querySelector("img").src=i.src;l.classList.add("on")}});
 document.addEventListener("keydown",function(e){if(e.key==="Escape")document.getElementById("lb").classList.remove("on")});
 document.getElementById('ano').textContent=new Date().getFullYear();
