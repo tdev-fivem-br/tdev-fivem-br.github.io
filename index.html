@@ -30,7 +30,9 @@ nav ul a:hover{color:var(--c1)}
 .btn-g{border:1px solid var(--line);color:var(--txt)}
 .btn-g:hover{border-color:var(--c1);color:var(--c1)}
 /* hero */
-.hero{padding:110px 0 90px;text-align:center}
+.hero{padding:130px 24px 100px;text-align:center;position:relative;max-width:none!important}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(6,9,11,.55),rgba(6,9,11,.85) 70%,var(--bg)),url(img/garagem.jpg) center/cover;filter:saturate(1.1)}
+.hero::after{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse at center,transparent 30%,var(--bg) 85%)}
 .tag{display:inline-block;padding:6px 14px;border:1px solid var(--line);border-radius:99px;font-size:12px;color:var(--c1);letter-spacing:2px;text-transform:uppercase;margin-bottom:26px}
 .hero h1{font-family:Outfit;font-weight:900;font-size:clamp(48px,9vw,110px);line-height:.95;letter-spacing:-2px}
 .hero h1 b{background:linear-gradient(90deg,var(--c1),var(--c2));-webkit-background-clip:text;color:transparent;text-shadow:0 0 60px rgba(62,224,208,.25)}
@@ -68,6 +70,12 @@ section{padding:90px 0}
 .p.grande .info{padding:40px;display:flex;flex-direction:column;justify-content:center}
 .p.grande h3{font-size:30px}
 .case{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px;margin:-16px 0 40px}.case div{background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:18px 20px}.case strong{display:block;font-family:Outfit;font-size:22px;color:var(--c1)}.case span{color:var(--mut);font-size:13px}
+#lb{position:fixed;inset:0;z-index:100;background:rgba(0,0,0,.92);display:none;align-items:center;justify-content:center;padding:30px;cursor:zoom-out}
+#lb.on{display:flex}#lb img{max-width:95%;max-height:90vh;border-radius:12px;box-shadow:0 0 60px rgba(62,224,208,.3)}
+.p .img{cursor:zoom-in;position:relative}.p .img::after{content:"🔍 Ampliar";position:absolute;right:12px;bottom:12px;font-size:12px;padding:5px 10px;border-radius:8px;background:rgba(0,0,0,.7);opacity:0;transition:.3s}.p:hover .img::after{opacity:1}
+.marquee{overflow:hidden;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:16px 0;background:var(--bg2)}
+.marquee div{display:flex;gap:46px;white-space:nowrap;animation:mq 30s linear infinite;font-family:Outfit;font-weight:700;color:var(--mut);letter-spacing:2px;text-transform:uppercase;font-size:14px}
+.marquee b{color:var(--c1)}@keyframes mq{to{transform:translateX(-50%)}}
 /* lista */
 .lista{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
 .lista div{display:flex;gap:12px;align-items:flex-start;padding:16px 18px;background:var(--bg2);border:1px solid var(--line);border-radius:12px;font-size:14px}
@@ -93,7 +101,7 @@ footer{text-align:center;padding:40px;color:var(--mut);font-size:13px;border-top
   <a href="https://discord.gg/dQPmTVx4wD" target="_blank" class="btn btn-p">Discord</a>
 </div></nav>
 
-<header class="hero wrap">
+<header class="hero">
   <div class="tag">Desenvolvimento FiveM • T DEV</div>
   <h1>Seu servidor<br><b>no próximo nível.</b></h1>
   <p>Scripts, interfaces, bases completas e addons para FiveM. Sistemas feitos sob medida para vRP / Creative, com visual moderno e otimização de verdade.</p>
@@ -107,6 +115,8 @@ footer{text-align:center;padding:40px;color:var(--mut);font-size:13px;border-top
     <div><strong>100%</strong><span>Sob medida</span></div>
   </div>
 </header>
+
+<div class="marquee"><div><span><b>◆</b> HUD</span><span><b>◆</b> Hub do Servidor</span><span><b>◆</b> Painel de Organização</span><span><b>◆</b> Banco</span><span><b>◆</b> Concessionária</span><span><b>◆</b> Garagem</span><span><b>◆</b> Inventário</span><span><b>◆</b> Armas Raras</span><span><b>◆</b> Tela de Morte</span><span><b>◆</b> Menu de Emotes</span><span><b>◆</b> Perfil + Molduras</span><span><b>◆</b> PVP / Arenas</span><span><b>◆</b> Central de Ajuda</span><span><b>◆</b> HUD</span><span><b>◆</b> Hub do Servidor</span><span><b>◆</b> Painel de Organização</span><span><b>◆</b> Banco</span><span><b>◆</b> Concessionária</span><span><b>◆</b> Garagem</span><span><b>◆</b> Inventário</span><span><b>◆</b> Armas Raras</span><span><b>◆</b> Tela de Morte</span><span><b>◆</b> Menu de Emotes</span><span><b>◆</b> Perfil + Molduras</span><span><b>◆</b> PVP / Arenas</span><span><b>◆</b> Central de Ajuda</span></div></div>
 
 <section id="servicos"><div class="wrap">
   <div class="titulo rv"><small>O que eu faço</small><h2>Serviços</h2><p>Do script simples à base inteira — tudo adaptado ao seu servidor.</p></div>
@@ -207,7 +217,10 @@ footer{text-align:center;padding:40px;color:var(--mut);font-size:13px;border-top
 
 <footer>© <span id="ano"></span> T DEV — Desenvolvimento FiveM</footer>
 
+<div id="lb" onclick="this.classList.remove('on')"><img alt=""></div>
 <script>
+document.querySelectorAll(".p .img img").forEach(function(i){i.parentElement.onclick=function(){var l=document.getElementById("lb");l.querySelector("img").src=i.src;l.classList.add("on")}});
+document.addEventListener("keydown",function(e){if(e.key==="Escape")document.getElementById("lb").classList.remove("on")});
 document.getElementById('ano').textContent=new Date().getFullYear();
 const io=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting){x.target.classList.add('on');io.unobserve(x.target)}}),{threshold:.12});
 document.querySelectorAll('.rv').forEach((el,i)=>{el.style.transitionDelay=(i%4)*80+'ms';io.observe(el)});
