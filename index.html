@@ -21,6 +21,7 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;background-image:linear
 nav{position:sticky;top:0;z-index:50;backdrop-filter:blur(14px);background:rgba(6,9,11,.7);border-bottom:1px solid var(--line)}
 nav .wrap{display:flex;align-items:center;justify-content:space-between;height:84px}
 .logo{font-family:Orbitron,sans-serif;font-weight:900;font-size:34px;letter-spacing:4px;color:#fff;min-width:170px;text-shadow:0 0 18px rgba(255,255,255,.35)}
+.logo{white-space:nowrap}.logo small{font-family:"Space Grotesk";font-weight:500;font-size:15px;letter-spacing:3px;color:#9a9a9a;margin-left:14px;text-transform:uppercase;text-shadow:none}
 .logo .cursor{font-style:normal;font-weight:400;margin-left:2px;animation:pisca .8s steps(1) infinite}@keyframes pisca{50%{opacity:0}}
 
 nav ul{display:flex;gap:28px;list-style:none;font-size:14px;color:var(--mut)}
@@ -99,7 +100,7 @@ footer{text-align:center;padding:40px;color:var(--mut);font-size:13px;border-top
 <body>
 
 <nav><div class="wrap">
-  <a href="#" class="logo"><span id="digita"></span><i class="cursor">|</i></a>
+  <a href="#" class="logo"><span id="digita"></span><small id="digita2"></small><i class="cursor">|</i></a>
   <ul><li><a href="#servicos">Serviços</a></li><li><a href="#projetos">Projetos</a></li><li><a href="#sistemas">Sistemas</a></li><li><a href="#contato">Contato</a></li></ul>
   <a href="https://discord.gg/dQPmTVx4wD" target="_blank" class="btn btn-p">Discord</a>
 </div></nav>
@@ -223,7 +224,7 @@ footer{text-align:center;padding:40px;color:var(--mut);font-size:13px;border-top
 
 <div id="lb" onclick="this.classList.remove('on')"><img alt=""></div>
 <script>
-(function(){var el=document.getElementById("digita"),t="T DEV",i=0,apaga=false;function passo(){el.textContent=t.slice(0,i);if(!apaga){if(i<t.length){i++;setTimeout(passo,180)}else{apaga=true;setTimeout(passo,2600)}}else{if(i>0){i--;setTimeout(passo,90)}else{apaga=false;setTimeout(passo,500)}}}passo()})();
+(function(){var a=document.getElementById("digita"),b=document.getElementById("digita2"),t1="T DEV",t2="Desenvolvimento FiveM",T=t1+t2,i=0,ap=false;function passo(){a.textContent=T.slice(0,Math.min(i,t1.length));b.textContent=i>t1.length?T.slice(t1.length,i):"";if(!ap){if(i<T.length){i++;setTimeout(passo,i<=t1.length?170:70)}else{ap=true;setTimeout(passo,3000)}}else{if(i>0){i--;setTimeout(passo,35)}else{ap=false;setTimeout(passo,500)}}}passo()})();
 document.addEventListener("contextmenu",function(e){if(e.target.tagName==="IMG")e.preventDefault()});document.addEventListener("dragstart",function(e){if(e.target.tagName==="IMG")e.preventDefault()});
 document.querySelectorAll(".p .img img").forEach(function(i){i.parentElement.onclick=function(){var l=document.getElementById("lb");l.querySelector("img").src=i.src;l.classList.add("on")}});
 document.addEventListener("keydown",function(e){if(e.key==="Escape")document.getElementById("lb").classList.remove("on")});
