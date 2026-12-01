@@ -6,7 +6,7 @@
 <title>T DEV — Desenvolvedor FiveM</title>
 <meta name="description" content="T DEV — scripts, interfaces, bases e addons para servidores FiveM.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Inter:wght@400;500;600;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Inter:wght@400;500;600;800&family=Orbitron:wght@800;900&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#000;--bg2:#0a0a0a;--card:#0d0d0d;--line:rgba(255,255,255,.1);--c1:#fff;--c2:#9a9a9a;--txt:#f5f5f5;--mut:#8a8a8a}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -19,9 +19,10 @@ body::before{content:"";position:fixed;inset:0;z-index:-2;background:radial-grad
 body::after{content:"";position:fixed;inset:0;z-index:-1;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:64px 64px;mask:radial-gradient(ellipse at 50% 0%,#000 20%,transparent 70%);opacity:.5}
 /* nav */
 nav{position:sticky;top:0;z-index:50;backdrop-filter:blur(14px);background:rgba(6,9,11,.7);border-bottom:1px solid var(--line)}
-nav .wrap{display:flex;align-items:center;justify-content:space-between;height:68px}
-.logo{font-family:"Space Grotesk";font-weight:900;font-size:24px;letter-spacing:1px}
-.logo span{background:linear-gradient(90deg,var(--c1),var(--c2));-webkit-background-clip:text;color:transparent}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:84px}
+.logo{font-family:Orbitron,sans-serif;font-weight:900;font-size:34px;letter-spacing:4px;color:#fff;min-width:170px;text-shadow:0 0 18px rgba(255,255,255,.35)}
+.logo .cursor{font-style:normal;font-weight:400;margin-left:2px;animation:pisca .8s steps(1) infinite}@keyframes pisca{50%{opacity:0}}
+
 nav ul{display:flex;gap:28px;list-style:none;font-size:14px;color:var(--mut)}
 nav ul a:hover{color:var(--c1)}
 .btn{display:inline-flex;align-items:center;gap:8px;padding:12px 22px;border-radius:10px;font-weight:600;font-size:14px;transition:.25s}
@@ -98,7 +99,7 @@ footer{text-align:center;padding:40px;color:var(--mut);font-size:13px;border-top
 <body>
 
 <nav><div class="wrap">
-  <a href="#" class="logo">T <span>DEV</span></a>
+  <a href="#" class="logo"><span id="digita"></span><i class="cursor">|</i></a>
   <ul><li><a href="#servicos">Serviços</a></li><li><a href="#projetos">Projetos</a></li><li><a href="#sistemas">Sistemas</a></li><li><a href="#contato">Contato</a></li></ul>
   <a href="https://discord.gg/dQPmTVx4wD" target="_blank" class="btn btn-p">Discord</a>
 </div></nav>
@@ -222,6 +223,7 @@ footer{text-align:center;padding:40px;color:var(--mut);font-size:13px;border-top
 
 <div id="lb" onclick="this.classList.remove('on')"><img alt=""></div>
 <script>
+(function(){var el=document.getElementById("digita"),t="T DEV",i=0,apaga=false;function passo(){el.textContent=t.slice(0,i);if(!apaga){if(i<t.length){i++;setTimeout(passo,180)}else{apaga=true;setTimeout(passo,2600)}}else{if(i>0){i--;setTimeout(passo,90)}else{apaga=false;setTimeout(passo,500)}}}passo()})();
 document.addEventListener("contextmenu",function(e){if(e.target.tagName==="IMG")e.preventDefault()});document.addEventListener("dragstart",function(e){if(e.target.tagName==="IMG")e.preventDefault()});
 document.querySelectorAll(".p .img img").forEach(function(i){i.parentElement.onclick=function(){var l=document.getElementById("lb");l.querySelector("img").src=i.src;l.classList.add("on")}});
 document.addEventListener("keydown",function(e){if(e.key==="Escape")document.getElementById("lb").classList.remove("on")});
