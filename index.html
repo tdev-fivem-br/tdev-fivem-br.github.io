@@ -31,7 +31,7 @@ nav ul a:hover{color:var(--c1)}
 .btn-g:hover{border-color:var(--c1);color:var(--c1)}
 /* hero */
 .hero{padding:130px 24px 100px;text-align:center;position:relative;max-width:none!important}
-.hero::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(6,9,11,.55),rgba(6,9,11,.85) 70%,var(--bg)),url(img/garagem.jpg) center/cover;filter:saturate(1.1) blur(3px);opacity:.5}
+.hero::before{content:"";position:absolute;left:50%;top:55%;width:900px;height:500px;transform:translate(-50%,-50%);z-index:-1;background:radial-gradient(ellipse,rgba(42,123,255,.28),rgba(62,224,208,.12) 40%,transparent 70%);filter:blur(20px)}
 .hero::after{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse at center,transparent 30%,var(--bg) 85%)}
 .tag{display:inline-block;padding:6px 14px;border:1px solid var(--line);border-radius:99px;font-size:12px;color:var(--c1);letter-spacing:2px;text-transform:uppercase;margin-bottom:26px}
 .carro{display:block;width:min(820px,92%);margin:40px auto -20px;filter:drop-shadow(0 30px 40px rgba(0,0,0,.6)) drop-shadow(0 0 40px rgba(42,123,255,.45));animation:flut 5s ease-in-out infinite}
