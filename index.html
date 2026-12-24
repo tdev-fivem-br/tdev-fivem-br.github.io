@@ -156,7 +156,7 @@ footer{text-align:center;padding:40px;color:var(--mut);font-size:13px;border-top
 @media(max-width:1160px){.logo small{display:none}}
 @media(max-width:800px){nav ul,.logo small{display:none}.p.grande{grid-template-columns:1fr}.p.grande .info{padding:24px}}
 </style>
-<script src="i18n.js?v=4"></script>
+<script src="i18n.js?v=5"></script>
 </head>
 <body>
 
@@ -200,6 +200,10 @@ footer{text-align:center;padding:40px;color:var(--mut);font-size:13px;border-top
     <article class="k rv" style="--k:#ff2ec4">
       <button type="button" data-v="kits/dragon-neon.mp4" aria-label="Kit Dragon Neon"><video poster="kits/dragon-neon.jpg" muted loop playsinline preload="none"></video><span class="som">🔊 Ver com som</span></button>
       <div class="info"><h3>Dragon Neon</h3><p>Dragão de energia enrolado na arma, boca cuspindo fogo e choque animado.</p></div>
+    </article>
+    <article class="k rv" style="--k:#1f8bff">
+      <button type="button" data-v="kits/dragon-trovao.mp4" aria-label="Kit Dragon Trovão"><video poster="kits/dragon-trovao.jpg" muted loop playsinline preload="none"></video><span class="som">🔊 Ver com som</span></button>
+      <div class="info"><h3>Dragon Trovão</h3><p>Arma escura rachada de raio, com dragão de energia e fogo azul.</p></div>
     </article>
     <article class="k rv" style="--k:#8fe3ff">
       <button type="button" data-v="kits/dragon-diamante.mp4" aria-label="Kit Dragon Diamante"><video poster="kits/dragon-diamante.jpg" muted loop playsinline preload="none"></video><span class="som">🔊 Ver com som</span></button>
@@ -344,7 +348,7 @@ footer{text-align:center;padding:40px;color:var(--mut);font-size:13px;border-top
   <div class="orc rv">
     <form id="orc" autocomplete="off">
       <fieldset><legend>O que você precisa?</legend><div class="ops"><label><input type="checkbox" name="tipo" value="Kit de armas"><span>Kit de armas</span></label><label><input type="checkbox" name="tipo" value="Script"><span>Script</span></label><label><input type="checkbox" name="tipo" value="Interface (NUI)"><span>Interface (NUI)</span></label><label><input type="checkbox" name="tipo" value="Base completa"><span>Base completa</span></label><label><input type="checkbox" name="tipo" value="Carro, roupa ou prop"><span>Carro, roupa ou prop</span></label><label><input type="checkbox" name="tipo" value="Outra coisa"><span>Outra coisa</span></label></div></fieldset>
-      <fieldset id="cKit" hidden><label class="rot" for="kit">Qual kit?</label><select id="kit"><option value="">Ainda não sei</option><option value="Dragon Neon">Dragon Neon</option><option value="Dragon Diamante">Dragon Diamante</option><option value="ONI Trovão">ONI Trovão</option><option value="ONI Diamante">ONI Diamante</option><option value="ONI Tóxico">ONI Tóxico</option><option value="ONI Galáxia">ONI Galáxia</option><option value="ONI Fogo">ONI Fogo</option><option value="ONI Tigre">ONI Tigre</option><option value="ONI Dragão">ONI Dragão</option><option value="ONI Rosa">ONI Rosa</option><option value="ONI Brasa">ONI Brasa</option><option value="ONI Israel">ONI Israel</option><option value="ONI Colômbia">ONI Colômbia</option><option value="ONI Eterno">ONI Eterno</option><option value="Kit sob encomenda">Kit sob encomenda</option></select></fieldset>
+      <fieldset id="cKit" hidden><label class="rot" for="kit">Qual kit?</label><select id="kit"><option value="">Ainda não sei</option><option value="Dragon Neon">Dragon Neon</option><option value="Dragon Trovão">Dragon Trovão</option><option value="Dragon Diamante">Dragon Diamante</option><option value="ONI Trovão">ONI Trovão</option><option value="ONI Diamante">ONI Diamante</option><option value="ONI Tóxico">ONI Tóxico</option><option value="ONI Galáxia">ONI Galáxia</option><option value="ONI Fogo">ONI Fogo</option><option value="ONI Tigre">ONI Tigre</option><option value="ONI Dragão">ONI Dragão</option><option value="ONI Rosa">ONI Rosa</option><option value="ONI Brasa">ONI Brasa</option><option value="ONI Israel">ONI Israel</option><option value="ONI Colômbia">ONI Colômbia</option><option value="ONI Eterno">ONI Eterno</option><option value="Kit sob encomenda">Kit sob encomenda</option></select></fieldset>
       <fieldset><label class="rot" for="srv">Nome do seu servidor</label><input type="text" id="srv" maxlength="60" placeholder="Ex.: Minha Cidade RP"></fieldset>
       <fieldset><label class="rot" for="ideia">Conte sua ideia</label><textarea id="ideia" maxlength="900" placeholder="Como você imagina? Cores, funções, referência..."></textarea></fieldset>
       <fieldset style="margin:0"><legend>Pra quando?</legend><div class="ops"><label><input type="radio" name="prazo" value="Sem pressa"><span>Sem pressa</span></label><label><input type="radio" name="prazo" value="Este mês"><span>Este mês</span></label><label><input type="radio" name="prazo" value="O quanto antes"><span>O quanto antes</span></label></div></fieldset>
