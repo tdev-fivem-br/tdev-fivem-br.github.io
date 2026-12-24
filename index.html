@@ -124,6 +124,24 @@ footer{text-align:center;padding:40px;color:var(--mut);font-size:13px;border-top
 #vb.on{display:flex}#vb video{width:min(1280px,100%);max-height:88vh;border-radius:12px;background:#000}
 #vb button{position:absolute;top:18px;right:18px;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:rgba(0,0,0,.7);color:#fff;font-size:20px;cursor:pointer}
 @media(max-width:420px){.kits{grid-template-columns:1fr}}
+/* orcamento */
+.passos{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:-16px 0 26px;list-style:none}
+.passos li{background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:18px 20px;color:var(--mut);font-size:14px}
+.passos strong{display:block;font-family:"Space Grotesk";font-size:18px;color:#fff}
+.orc{display:grid;grid-template-columns:1.35fr 1fr;gap:24px;align-items:start}
+.orc form,.orc aside{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:30px;min-width:0}
+.orc aside{position:sticky;top:104px;border-color:rgba(47,139,255,.45);box-shadow:0 0 40px rgba(47,139,255,.10)}
+.orc fieldset{border:0;margin-bottom:24px;min-width:0}.orc legend,.orc .rot{display:block;font-family:"Space Grotesk";font-weight:700;font-size:17px;margin-bottom:10px;padding:0}
+.ops{display:flex;flex-wrap:wrap;gap:8px}.ops label{cursor:pointer;position:relative}.ops input{position:absolute;opacity:0;inset:0;cursor:pointer}
+.ops span{display:block;padding:11px 16px;border:1px solid var(--line);border-radius:10px;background:var(--bg2);font-size:14px;font-weight:500;transition:.2s}
+.ops label:hover span{border-color:rgba(255,255,255,.4)}.ops input:checked+span{background:#2f8bff;border-color:#2f8bff;color:#fff}.ops input:focus-visible+span{outline:2px solid #fff;outline-offset:2px}
+.orc input[type=text],.orc select,.orc textarea{width:100%;padding:13px 15px;border-radius:10px;border:1px solid var(--line);background:var(--bg2);color:var(--txt);font:inherit;font-size:16px}
+.orc textarea{min-height:112px;resize:vertical}.orc select option{background:#0a0a0a}.orc input[type=text]:focus,.orc select:focus,.orc textarea:focus{outline:2px solid #2f8bff;outline-offset:0}
+#pedido{white-space:pre-wrap;overflow-wrap:anywhere;font:500 14px/1.65 Inter,sans-serif;background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:16px;margin:0 0 16px;color:#dfe8f5}
+.orc aside .btn{width:100%;justify-content:center;padding:15px 18px;font-size:15px;cursor:pointer}.orc .azul{background:#2f8bff;color:#fff;border:0;font-family:inherit}.orc .azul:hover{background:#4c9bff}
+.orc .dica{color:var(--mut);font-size:13px;margin-top:12px}#avisoOrc{min-height:22px;font-size:14px;font-weight:600;color:#7fc0ff;margin-top:12px}
+.quero{display:inline-block;margin-top:14px;padding:10px 16px;border-radius:9px;border:1px solid var(--k);font-weight:600;font-size:14px;transition:.2s}.quero:hover{background:var(--k);color:#000}
+@media(max-width:860px){.orc,.passos{grid-template-columns:1fr}.orc form,.orc aside{padding:22px}.orc aside{position:static}}
 /* animacao de entrada */
 .rv{opacity:0;transform:translateY(30px);transition:.8s cubic-bezier(.2,.8,.2,1)}
 .rv.on{opacity:1;transform:none}
@@ -135,7 +153,7 @@ footer{text-align:center;padding:40px;color:var(--mut);font-size:13px;border-top
 
 <nav><div class="wrap">
   <a href="#" class="logo"><img src="img/logo-t.png" alt="" style="height:52px;vertical-align:middle;margin-right:12px;filter:drop-shadow(0 0 10px rgba(80,130,255,.5))"><span id="digita"></span><small id="digita2"></small><i class="cursor">|</i></a>
-  <ul><li><a href="#servicos">Serviços</a></li><li><a href="#armas">Armas</a></li><li><a href="#projetos">Projetos</a></li><li><a href="#sistemas">Sistemas</a></li><li><a href="#contato">Contato</a></li></ul>
+  <ul><li><a href="#servicos">Serviços</a></li><li><a href="#armas">Armas</a></li><li><a href="#projetos">Projetos</a></li><li><a href="#sistemas">Sistemas</a></li><li><a href="#contato">Orçamento</a></li></ul>
   <a href="https://discord.gg/dQPmTVx4wD" target="_blank" class="btn btn-p">Discord</a>
 </div></nav>
 
@@ -145,7 +163,7 @@ footer{text-align:center;padding:40px;color:var(--mut);font-size:13px;border-top
   <p>Scripts, interfaces, bases completas e addons para FiveM. Sistemas feitos sob medida para vRP / Creative, com visual moderno e otimização de verdade.</p>
   <div class="acoes">
     <a href="#projetos" class="btn btn-p">Ver projetos</a>
-    <a href="https://discord.gg/dQPmTVx4wD" target="_blank" class="btn btn-g">Fazer orçamento</a>
+    <a href="#contato" class="btn btn-g">Fazer orçamento</a>
   </div>
   <img class="carro" src="img/carro-tdev.png" alt="SUV T DEV">
   <div class="stats">
@@ -179,7 +197,7 @@ footer{text-align:center;padding:40px;color:var(--mut);font-size:13px;border-top
       <div class="info"><h3>Dragon Diamante</h3><p>Textura de diamante lapidado com choque animado em volta.</p></div>
     </article>
   </div>
-  <div class="titulo rv"><h2>Coleção ONI</h2><p>12 kits com fuzil, pistola e faca. Texturas, cores e raios animados feitos por T DEV, prontos para FiveM.</p></div>
+  <div class="titulo rv"><h2>Coleção ONI</h2><p>12 modelos pra escolher, cada um com fuzil, pistola e faca. Texturas, cores e raios animados feitos por T DEV, prontos para FiveM.</p></div>
   <div class="kits">
     <article class="k rv" style="--k:#2f8bff">
       <button type="button" data-v="kits/trovao.mp4" aria-label="Kit Trovão"><video poster="kits/trovao.jpg" muted loop playsinline preload="none"></video><span class="som">🔊 Ver com som</span></button>
@@ -312,12 +330,25 @@ footer{text-align:center;padding:40px;color:var(--mut);font-size:13px;border-top
 </div></section>
 
 <section id="contato"><div class="wrap">
-  <div class="contato rv">
-    <h2>Bora tirar sua ideia do papel?</h2>
-    <p>Chama no Discord e faz seu orçamento sem compromisso.</p>
-    <a href="https://discord.gg/dQPmTVx4wD" target="_blank" class="btn btn-p">Entrar no Discord</a>
+  <div class="titulo rv"><small>Contato</small><h2>Faça seu orçamento</h2><p>Escolha o que você precisa e o pedido fica pronto pra mandar no Discord.</p></div>
+  <ol class="passos rv"><li><strong>1. Monte o pedido</strong>Marque as opções e conte sua ideia.</li><li><strong>2. Mande no Discord</strong>O texto é copiado, é só colar.</li><li><strong>3. Receba o orçamento</strong>A gente acerta os detalhes por lá.</li></ol>
+  <div class="orc rv">
+    <form id="orc" autocomplete="off">
+      <fieldset><legend>O que você precisa?</legend><div class="ops"><label><input type="checkbox" name="tipo" value="Kit de armas"><span>Kit de armas</span></label><label><input type="checkbox" name="tipo" value="Script"><span>Script</span></label><label><input type="checkbox" name="tipo" value="Interface (NUI)"><span>Interface (NUI)</span></label><label><input type="checkbox" name="tipo" value="Base completa"><span>Base completa</span></label><label><input type="checkbox" name="tipo" value="Carro, roupa ou prop"><span>Carro, roupa ou prop</span></label><label><input type="checkbox" name="tipo" value="Outra coisa"><span>Outra coisa</span></label></div></fieldset>
+      <fieldset id="cKit" hidden><label class="rot" for="kit">Qual kit?</label><select id="kit"><option value="">Ainda não sei</option><option value="Dragon Neon">Dragon Neon</option><option value="Dragon Diamante">Dragon Diamante</option><option value="ONI Trovão">ONI Trovão</option><option value="ONI Diamante">ONI Diamante</option><option value="ONI Tóxico">ONI Tóxico</option><option value="ONI Galáxia">ONI Galáxia</option><option value="ONI Fogo">ONI Fogo</option><option value="ONI Tigre">ONI Tigre</option><option value="ONI Dragão">ONI Dragão</option><option value="ONI Rosa">ONI Rosa</option><option value="ONI Brasa">ONI Brasa</option><option value="ONI Israel">ONI Israel</option><option value="ONI Colômbia">ONI Colômbia</option><option value="ONI Eterno">ONI Eterno</option><option value="Kit sob encomenda">Kit sob encomenda</option></select></fieldset>
+      <fieldset><label class="rot" for="srv">Nome do seu servidor</label><input type="text" id="srv" maxlength="60" placeholder="Ex.: Minha Cidade RP"></fieldset>
+      <fieldset><label class="rot" for="ideia">Conte sua ideia</label><textarea id="ideia" maxlength="900" placeholder="Como você imagina? Cores, funções, referência..."></textarea></fieldset>
+      <fieldset style="margin:0"><legend>Pra quando?</legend><div class="ops"><label><input type="radio" name="prazo" value="Sem pressa"><span>Sem pressa</span></label><label><input type="radio" name="prazo" value="Este mês"><span>Este mês</span></label><label><input type="radio" name="prazo" value="O quanto antes"><span>O quanto antes</span></label></div></fieldset>
+    </form>
+    <aside><span class="rot">Seu pedido</span><pre id="pedido" translate="no"></pre>
+      <button type="button" class="btn azul" id="mandar">Copiar e abrir o Discord</button>
+      <p id="avisoOrc" role="status"></p>
+      <p class="dica">Nada é enviado por este site. O pedido só vai quando você colar no Discord.</p>
+      <a href="https://discord.gg/dQPmTVx4wD" target="_blank" rel="noopener" class="btn btn-g" style="margin-top:14px">Só quero conversar</a>
+    </aside>
   </div>
 </div></section>
+
 
 <footer>© <span id="ano"></span> T DEV — Desenvolvimento FiveM</footer>
 
@@ -334,6 +365,15 @@ ks.forEach(function(b){b.onclick=function(){g.src=b.dataset.v;g.muted=false;g.vo
 vb.onclick=function(e){if(e.target!==g)fecha()};document.addEventListener("keydown",function(e){if(e.key==="Escape"&&vb.classList.contains("on"))fecha()});
 var calmo=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
 var o=new IntersectionObserver(function(l){l.forEach(function(x){var v=x.target.querySelector("video");if(x.isIntersecting&&!calmo){if(!v.src)v.src=x.target.dataset.v;var p=v.play();if(p)p.catch(function(){})}else v.pause()})},{threshold:.35});ks.forEach(function(b){o.observe(b)})})();
+(function(){var $=function(i){return document.getElementById(i)},f=$("orc"),D="https://discord.gg/dQPmTVx4wD",en=function(){return document.documentElement.lang==="en"};
+function marc(n){return [].slice.call(f.querySelectorAll('input[name="'+n+'"]:checked')).map(function(x){return x.value})}
+function texto(){var t=marc("tipo"),p=marc("prazo")[0],k=t.indexOf("Kit de armas")>=0,L=["**PEDIDO DE ORÇAMENTO | T DEV**","Preciso de: "+(t.join(", ")||"(a combinar)")];if(k)L.push("Kit: "+($("kit").value||"ainda não sei"));L.push("Servidor: "+($("srv").value.trim()||"(não informado)"));if(p)L.push("Prazo: "+p);var i=$("ideia").value.trim();if(i)L.push("Ideia: "+i);return L.join("\n")}
+function pinta(){$("cKit").hidden=marc("tipo").indexOf("Kit de armas")<0;$("pedido").textContent=texto()}
+f.addEventListener("input",pinta);f.addEventListener("change",pinta);f.addEventListener("submit",function(e){e.preventDefault()});
+function velho(t){var a=document.createElement("textarea");a.value=t;a.style.cssText="position:fixed;opacity:0";document.body.appendChild(a);a.select();var r=false;try{r=document.execCommand("copy")}catch(e){}a.remove();return r}
+$("mandar").onclick=function(){var t=texto(),av=$("avisoOrc"),ok=function(){av.textContent=(en()?"Copied! Now paste it on Discord":"Copiado! Agora é só colar no Discord")+(matchMedia("(pointer:coarse)").matches?".":" (Ctrl+V).")},ruim=function(){velho(t)?ok():av.textContent=en()?"Couldn't copy. Select the text above and copy it.":"Não deu pra copiar. Selecione o texto acima e copie."};if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(ok,ruim);else ruim();window.open(D,"_blank","noopener")};
+document.querySelectorAll(".k").forEach(function(c){var b=c.querySelector("button"),n=b.dataset.v.indexOf("dragon-")>=0?b.getAttribute("aria-label").slice(4):"ONI "+b.getAttribute("aria-label").slice(4),a=document.createElement("a");a.className="quero";a.href="#contato";a.textContent="Quero esse";a.onclick=function(){f.querySelector('input[value="Kit de armas"]').checked=true;$("kit").value=n;pinta()};c.querySelector(".info").appendChild(a)});
+function dicas(){$("srv").placeholder=en()?"E.g. My City RP":"Ex.: Minha Cidade RP";$("ideia").placeholder=en()?"How do you picture it? Colors, features, references...":"Como você imagina? Cores, funções, referência..."}new MutationObserver(dicas).observe(document.documentElement,{attributes:true,attributeFilter:["lang"]});dicas();pinta()})();
 document.getElementById('ano').textContent=new Date().getFullYear();
 const io=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting){x.target.classList.add('on');io.unobserve(x.target)}}),{threshold:.12});
 document.querySelectorAll('.rv').forEach((el,i)=>{el.style.transitionDelay=(i%4)*80+'ms';io.observe(el)});
