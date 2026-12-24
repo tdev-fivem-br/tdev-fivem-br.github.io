@@ -23,7 +23,7 @@
 <meta name="twitter:title" content="T DEV — Desenvolvedor FiveM">
 <meta name="twitter:description" content="Scripts, interfaces, bases completas e addons para FiveM.">
 <meta name="twitter:image" content="https://tdev-fivem-br.github.io/img/preview.jpg">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfessionalService","name":"T DEV","description":"Desenvolvimento FiveM: scripts, interfaces NUI, bases vRP/Creative e addons.","url":"https://tdev-fivem-br.github.io/","image":"https://tdev-fivem-br.github.io/img/preview.jpg","sameAs":["https://discord.gg/dQPmTVx4wD","https://github.com/tdev-fivem-br"],"areaServed":["BR","PT"]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfessionalService","name":"T DEV","description":"Desenvolvimento FiveM: scripts, interfaces NUI, bases vRP/Creative e addons.","url":"https://tdev-fivem-br.github.io/","image":"https://tdev-fivem-br.github.io/img/preview.jpg","telephone":"+55 21 99944-0963","sameAs":["https://www.instagram.com/t_developer.fivem","https://discord.gg/dQPmTVx4wD","https://github.com/tdev-fivem-br"],"areaServed":["BR","PT"]}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Inter:wght@400;500;600;800&family=Orbitron:wght@800;900&display=swap" rel="stylesheet">
 <style>
@@ -145,6 +145,8 @@ footer{text-align:center;padding:40px;color:var(--mut);font-size:13px;border-top
 .orc textarea{min-height:112px;resize:vertical}.orc select option{background:#0a0a0a}.orc input[type=text]:focus,.orc select:focus,.orc textarea:focus{outline:2px solid #2f8bff;outline-offset:0}
 #pedido{white-space:pre-wrap;overflow-wrap:anywhere;font:500 14px/1.65 Inter,sans-serif;background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:16px;margin:0 0 16px;color:#dfe8f5}
 .orc aside .btn{width:100%;justify-content:center;padding:15px 18px;font-size:15px;cursor:pointer}.orc .azul{background:#2f8bff;color:#fff;border:0;font-family:inherit}.orc .azul:hover{background:#4c9bff}
+.orc .zap{background:#1fbf5c;color:#04140a}.orc .zap:hover{background:#35d873}
+.redes{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:24px}.redes a{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px 22px;transition:.25s;min-width:0}.redes a:hover{border-color:#2f8bff;transform:translateY(-3px)}.redes small{display:block;color:var(--mut);font-size:13px}.redes b{font-family:"Space Grotesk";font-size:18px;overflow-wrap:anywhere}@media(max-width:860px){.redes{grid-template-columns:1fr}}
 .orc .dica{color:var(--mut);font-size:13px;margin-top:12px}#avisoOrc{min-height:22px;font-size:14px;font-weight:600;color:#7fc0ff;margin-top:12px}
 .quero{display:inline-block;margin-top:14px;padding:10px 16px;border-radius:9px;border:1px solid var(--k);font-weight:600;font-size:14px;transition:.2s}.quero:hover{background:var(--k);color:#000}
 @media(max-width:860px){.orc,.passos{grid-template-columns:1fr}.orc form,.orc aside{padding:22px}.orc aside{position:static}}
@@ -154,7 +156,7 @@ footer{text-align:center;padding:40px;color:var(--mut);font-size:13px;border-top
 @media(max-width:1160px){.logo small{display:none}}
 @media(max-width:800px){nav ul,.logo small{display:none}.p.grande{grid-template-columns:1fr}.p.grande .info{padding:24px}}
 </style>
-<script src="i18n.js?v=3"></script>
+<script src="i18n.js?v=4"></script>
 </head>
 <body>
 
@@ -337,8 +339,8 @@ footer{text-align:center;padding:40px;color:var(--mut);font-size:13px;border-top
 </div></section>
 
 <section id="contato"><div class="wrap">
-  <div class="titulo rv"><small>Contato</small><h2>Faça seu orçamento</h2><p>Escolha o que você precisa e o pedido fica pronto pra mandar no Discord.</p></div>
-  <ol class="passos rv"><li><strong>1. Monte o pedido</strong>Marque as opções e conte sua ideia.</li><li><strong>2. Mande no Discord</strong>O texto é copiado, é só colar.</li><li><strong>3. Receba o orçamento</strong>A gente acerta os detalhes por lá.</li></ol>
+  <div class="titulo rv"><small>Contato</small><h2>Faça seu orçamento</h2><p>Escolha o que você precisa e mande o pedido pronto no WhatsApp ou no Discord.</p></div>
+  <ol class="passos rv"><li><strong>1. Monte o pedido</strong>Marque as opções e conte sua ideia.</li><li><strong>2. Mande pra gente</strong>Pelo WhatsApp ou pelo Discord.</li><li><strong>3. Receba o orçamento</strong>A gente acerta os detalhes por lá.</li></ol>
   <div class="orc rv">
     <form id="orc" autocomplete="off">
       <fieldset><legend>O que você precisa?</legend><div class="ops"><label><input type="checkbox" name="tipo" value="Kit de armas"><span>Kit de armas</span></label><label><input type="checkbox" name="tipo" value="Script"><span>Script</span></label><label><input type="checkbox" name="tipo" value="Interface (NUI)"><span>Interface (NUI)</span></label><label><input type="checkbox" name="tipo" value="Base completa"><span>Base completa</span></label><label><input type="checkbox" name="tipo" value="Carro, roupa ou prop"><span>Carro, roupa ou prop</span></label><label><input type="checkbox" name="tipo" value="Outra coisa"><span>Outra coisa</span></label></div></fieldset>
@@ -348,11 +350,16 @@ footer{text-align:center;padding:40px;color:var(--mut);font-size:13px;border-top
       <fieldset style="margin:0"><legend>Pra quando?</legend><div class="ops"><label><input type="radio" name="prazo" value="Sem pressa"><span>Sem pressa</span></label><label><input type="radio" name="prazo" value="Este mês"><span>Este mês</span></label><label><input type="radio" name="prazo" value="O quanto antes"><span>O quanto antes</span></label></div></fieldset>
     </form>
     <aside><span class="rot">Seu pedido</span><pre id="pedido" translate="no"></pre>
-      <button type="button" class="btn azul" id="mandar">Copiar e abrir o Discord</button>
+      <a class="btn zap" id="zap" href="https://wa.me/5521999440963" target="_blank" rel="noopener">Mandar no WhatsApp</a>
+      <button type="button" class="btn azul" id="mandar" style="margin-top:10px">Copiar e abrir o Discord</button>
       <p id="avisoOrc" role="status"></p>
-      <p class="dica">Nada é enviado por este site. O pedido só vai quando você colar no Discord.</p>
-      <a href="https://discord.gg/dQPmTVx4wD" target="_blank" rel="noopener" class="btn btn-g" style="margin-top:14px">Só quero conversar</a>
+      <p class="dica">Nada é enviado por este site. O pedido só vai quando você mandar.</p>
     </aside>
+  </div>
+  <div class="redes rv">
+    <a href="https://wa.me/5521999440963" target="_blank" rel="noopener"><small>WhatsApp</small><b translate="no">+55 21 99944-0963</b></a>
+    <a href="https://www.instagram.com/t_developer.fivem" target="_blank" rel="noopener"><small>Instagram</small><b translate="no">@t_developer.fivem</b></a>
+    <a href="https://discord.gg/dQPmTVx4wD" target="_blank" rel="noopener"><small>Discord</small><b translate="no">discord.gg/dQPmTVx4wD</b></a>
   </div>
 </div></section>
 
@@ -375,7 +382,7 @@ var o=new IntersectionObserver(function(l){l.forEach(function(x){var v=x.target.
 (function(){var $=function(i){return document.getElementById(i)},f=$("orc"),D="https://discord.gg/dQPmTVx4wD",en=function(){return document.documentElement.lang==="en"};
 function marc(n){return [].slice.call(f.querySelectorAll('input[name="'+n+'"]:checked')).map(function(x){return x.value})}
 function texto(){var t=marc("tipo"),p=marc("prazo")[0],k=t.indexOf("Kit de armas")>=0,L=["**PEDIDO DE ORÇAMENTO | T DEV**","Preciso de: "+(t.join(", ")||"(a combinar)")];if(k)L.push("Kit: "+($("kit").value||"ainda não sei"));L.push("Servidor: "+($("srv").value.trim()||"(não informado)"));if(p)L.push("Prazo: "+p);var i=$("ideia").value.trim();if(i)L.push("Ideia: "+i);return L.join("\n")}
-function pinta(){$("cKit").hidden=marc("tipo").indexOf("Kit de armas")<0;$("pedido").textContent=texto()}
+function pinta(){$("cKit").hidden=marc("tipo").indexOf("Kit de armas")<0;$("pedido").textContent=texto().replace(/\*\*/g,"");$("zap").href="https://wa.me/5521999440963?text="+encodeURIComponent(texto().replace(/\*\*/g,"*"))}
 f.addEventListener("input",pinta);f.addEventListener("change",pinta);f.addEventListener("submit",function(e){e.preventDefault()});
 function velho(t){var a=document.createElement("textarea");a.value=t;a.style.cssText="position:fixed;opacity:0";document.body.appendChild(a);a.select();var r=false;try{r=document.execCommand("copy")}catch(e){}a.remove();return r}
 $("mandar").onclick=function(){var t=texto(),av=$("avisoOrc"),ok=function(){av.textContent=(en()?"Copied! Now paste it on Discord":"Copiado! Agora é só colar no Discord")+(matchMedia("(pointer:coarse)").matches?".":" (Ctrl+V).")},ruim=function(){velho(t)?ok():av.textContent=en()?"Couldn't copy. Select the text above and copy it.":"Não deu pra copiar. Selecione o texto acima e copie."};if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(ok,ruim);else ruim();window.open(D,"_blank","noopener")};
